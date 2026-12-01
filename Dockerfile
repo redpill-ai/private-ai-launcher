@@ -49,6 +49,7 @@ COPY --from=uv /uv /usr/local/bin/uv
 
 # Explicit modes, so the checkout's umask does not change the image.
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/launcher
+COPY --chmod=0755 source-sha256.sh /usr/local/bin/source-sha256
 COPY --chmod=0644 supervisord.conf /etc/supervisord.conf
 
 # The launcher commit this image is built from, reported by the entrypoint.
@@ -62,7 +63,7 @@ printf 'https://github.com/redpill-ai/private-ai-launcher@%s\n' "$LAUNCHER_COMMI
 EOS
 
 # Verify the build toolchain is present. (No app source is baked in — the image
-# only COPYs entrypoint.sh; everything else is cloned at runtime.)
+# only COPYs its scripts; everything else is cloned at runtime.)
 RUN uv --version && cargo --version && supervisord --version
 
 EXPOSE 8086
