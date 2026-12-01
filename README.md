@@ -63,7 +63,7 @@ workflow run and commit that built it:
 
 ```bash
 gh attestation verify oci://ghcr.io/redpill-ai/private-ai-launcher@sha256:<digest> \
-  --repo redpill-ai/private-ai-launcher
+  --repo redpill-ai/private-ai-launcher --deny-self-hosted-runners
 ```
 
 ## Deploy
